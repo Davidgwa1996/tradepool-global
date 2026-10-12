@@ -1,0 +1,1 @@
+export default function Loading(){return <main className="container-wide py-32 text-center"><div className="mx-auto animate-spin w-12 h-12 rounded-full border-4 border-[#d4eee0] border-t-[#0a8169]" role="status" aria-label="Loading TradePool"/><p className="text-muted mt-5">Loading TradePool…</p></main>}

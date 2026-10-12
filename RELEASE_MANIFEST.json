@@ -1,0 +1,10 @@
+{
+  "release": "tradepool-network-ui-2026-10-11",
+  "description": "Marketplace UI, private pool application capacity, voice-guided tour, mobile/accessibility baseline",
+  "database_migration": "cb20261011",
+  "financial_integrations": "disabled",
+  "real_supplier_inventory": "not available",
+  "auth_email_verification": "not implemented",
+  "security_review": "not completed",
+  "validation": "backend tests and static syntax/navigation checks; full Next build/Windows browser must run locally"
+}

@@ -1,0 +1,1 @@
+export default function SectionIntro({eyebrow,title,description}:{eyebrow:string;title:string;description?:string}){return <div className="max-w-3xl mb-12"><span className="eyebrow">{eyebrow}</span><h2 className="heading-display mt-4 text-[clamp(34px,4.2vw,58px)]">{title}</h2>{description&&<p className="text-muted text-lg leading-relaxed mt-5">{description}</p>}</div>}

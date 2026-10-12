@@ -1,0 +1,6 @@
+# Local development only. Never enable pilot CMS without proper admin controls in production.
+services:
+  backend:
+    environment:
+      ENABLE_ADMIN_CMS: 'true'
+      RATE_LIMIT_PEPPER: ${RATE_LIMIT_PEPPER:-local-tradepool-pepper}

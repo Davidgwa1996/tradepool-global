@@ -1,0 +1,39 @@
+name: Cross-browser marketplace QA
+on:
+  workflow_dispatch:
+  pull_request:
+permissions: {contents: read}
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Start full stack against test PostgreSQL
+        run: |
+          cp .env.example .env
+          docker compose up --build -d
+          for count in $(seq 1 100); do
+            if curl -fsS http://localhost:8000/health/ready >/dev/null && curl -fsS http://localhost:3000/ >/dev/null; then exit 0; fi
+            sleep 3
+          done
+          docker compose logs --tail=150
+          exit 1
+      - name: Install browser dependencies
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium firefox webkit
+      - name: Test Chromium, Firefox and WebKit at 4 sizes
+        run: python scripts/browser_smoke.py --browsers chromium firefox webkit
+      - name: Retain screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tradepool-three-browser-qa
+          path: artifacts/browser
+          if-no-files-found: ignore
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose logs --tail=150

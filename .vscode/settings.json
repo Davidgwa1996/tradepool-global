@@ -1,0 +1,1 @@
+{"editor.formatOnSave":true,"files.exclude":{"**/.next":true,"**/__pycache__":true,"**/node_modules":true},"python.testing.pytestEnabled":true,"python.testing.pytestArgs":["backend/tests"],"editor.tabSize":2}

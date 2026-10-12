@@ -1,0 +1,3 @@
+import Link from "next/link";
+import {ArrowLeft,SearchX} from "lucide-react";
+export default function NotFound(){return <main className="container-wide py-32 text-center"><SearchX size={54} className="text-[#0b816d] mx-auto"/><h1 className="heading-display text-5xl mt-7">This page is not available.</h1><p className="text-muted mt-5">The address might have changed. Use the main menu or return to your guided TradePool journey.</p><div className="flex justify-center gap-3 mt-8"><Link href="/" className="btn-primary"><ArrowLeft size={17}/> Home</Link><Link href="/faq" className="btn-secondary">Help centre</Link></div></main>}

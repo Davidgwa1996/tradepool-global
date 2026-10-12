@@ -1,0 +1,47 @@
+[
+  {
+    "start": 0,
+    "title": "Welcome",
+    "script": "Welcome to TradePool Global. Find the goods your business needs, explore buying pools, and start with clear steps. This is a concept demonstration."
+  },
+  {
+    "start": 18,
+    "title": "Start here",
+    "script": "Everyone can explore products and reviewed pools. To apply to a pool, create an account or sign in first."
+  },
+  {
+    "start": 32,
+    "title": "Your private account",
+    "script": "Your business profile, trade requests and pool applications stay private. Revisit them in your dashboard whenever you need."
+  },
+  {
+    "start": 44,
+    "title": "Choose what you need",
+    "script": "Choose a product category and specifications. Select your funding preference, amount and destination without writing long descriptions."
+  },
+  {
+    "start": 58,
+    "title": "See matching pools",
+    "script": "TradePool checks reviewed pools for the right product, destination and minimum amount. Application places are not confirmed stock."
+  },
+  {
+    "start": 73,
+    "title": "Apply or create a pool",
+    "script": "If a suitable pool is open, request to join. Otherwise, create a new pool that remains private until reviewed."
+  },
+  {
+    "start": 87,
+    "title": "Privacy and careful reviews",
+    "script": "Other members cannot see your name, telephone number or contribution. Eligibility checks are required before a trade proceeds."
+  },
+  {
+    "start": 100,
+    "title": "Know your next step",
+    "script": "Track your saved requests, pool reviews and pending applications. Withdraw pending requests before any money is collected."
+  },
+  {
+    "start": 113,
+    "title": "The future delivery network",
+    "script": "Future phases will connect verified suppliers, bank-approved payments, freight, customs and delivery tracking. These integrations are not live today."
+  }
+]

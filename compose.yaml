@@ -1,0 +1,45 @@
+name: kcb-tradepool-demo
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tradepool_demo
+      POSTGRES_USER: tradepool
+      POSTGRES_PASSWORD: ${LOCAL_DB_PASSWORD:-tradepool_local_only}
+    volumes:
+      - tradepool_pgdata:/var/lib/postgresql/data
+    ports:
+      - '127.0.0.1:5432:5432'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U tradepool -d tradepool_demo']
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://tradepool:${LOCAL_DB_PASSWORD:-tradepool_local_only}@db:5432/tradepool_demo
+      ALLOW_BETA_SIGNUPS: 'true'
+      ALLOW_POOL_PUBLICATION: 'false'
+      CORS_ORIGINS: http://localhost:3000
+    ports:
+      - '127.0.0.1:8000:8000'
+    depends_on:
+      db:
+        condition: service_healthy
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    environment:
+      API_BASE_URL: http://backend:8000
+      NODE_ENV: production
+      TP_COOKIE_SECURE: 'false'
+      APP_ALLOWED_ORIGINS: 'http://localhost:3000,http://127.0.0.1:3000'
+    ports:
+      - '127.0.0.1:3000:3000'
+    depends_on:
+      - backend
+volumes:
+  tradepool_pgdata:
